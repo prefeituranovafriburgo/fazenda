@@ -1,17 +1,25 @@
 import uuid
+from io import StringIO
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import AnonymousUser
 from django.http import HttpResponse, JsonResponse, StreamingHttpResponse
-from django.test import Client, RequestFactory, TestCase
+from django.test import Client, RequestFactory, TestCase, modify_settings, override_settings
+from django.core.management import call_command
+from django.core.management.base import CommandError
 from django.urls import reverse
 
 from .middleware import ACCESS_SESSION_COOKIE, PublicPageMetricsMiddleware
-from .models import AcessoPagina, NoticiasFazenda, SiteConfiguracao
+from .models import (
+    AcessoPagina, Classe_Formulario, Formularios, NoticiasFazenda,
+    Servico, SiteConfiguracao,
+)
 
 
+@modify_settings(MIDDLEWARE={'remove': 'financas.preview.PreviewQueueMiddleware'})
 class PublicPageMetricsTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -88,6 +96,8 @@ class PublicPageMetricsTests(TestCase):
             reverse('financas:home'), reverse('financas:nfse'),
             reverse('financas:dte'), reverse('financas:formularios'),
             reverse('financas:cadastramento'),
+            reverse('financas:servicos_lista'), reverse('financas:noticias_lista'),
+            reverse('financas:agenda'),
             reverse('financas:noticia_detalhe', args=[self.noticia.slug]),
             reverse('financas:acompanhar_senha', args=[42]),
         ]
@@ -135,3 +145,187 @@ class PublicPageMetricsTests(TestCase):
                 PublicPageMetricsMiddleware(lambda request: response)(request)
                 self.assertNotIn(ACCESS_SESSION_COOKIE, response.cookies)
         self.assertEqual(AcessoPagina.objects.count(), 0)
+
+    def test_registered_services_and_tax_destinations_remain_available(self):
+        Servico.objects.create(
+            titulo='Tributos municipais', icone='fa-landmark',
+            user_inclusao=self.admin,
+        )
+        Servico.objects.create(
+            titulo='Serviço externo', icone='fa-file',
+            link='https://servicos.example.org/consulta/', user_inclusao=self.admin,
+        )
+        response = self.client.get('/')
+        self.assertContains(response, 'https://servicos.example.org/consulta/')
+        self.assertContains(response, 'Tributos municipais')
+        self.assertContains(response, 'IPTU - 2026')
+        self.assertContains(response, 'idFunc=2009d4d2-2597-4bc8-bc3d-d40761be7489')
+        self.assertContains(response, 'Emissão de Pagamentos (Dívida Ativa)')
+
+    def test_form_categories_keep_their_document_downloads(self):
+        category = Classe_Formulario.objects.create(nome='Requerimentos', div_id='req')
+        document = Formularios.objects.create(
+            classe=category, titulo='Atualização cadastral',
+            arquivo='formularios/atualizacao.pdf',
+        )
+        response = self.client.get('/formularios/')
+        self.assertContains(response, 'Requerimentos')
+        self.assertContains(response, 'Atualização cadastral')
+        self.assertContains(response, document.arquivo.url)
+        self.assertContains(response, 'aria-controls="req-content"')
+        self.assertContains(response, 'id="req-content"')
+
+    @patch('financas.views.requests.get')
+    def test_queue_preserves_status_details_and_automatic_refresh(self, api_get):
+        labels = {
+            'AGUARDANDO': 'Aguardando', 'CHAMADA': 'Chamada!',
+            'ATENDENDO': 'Em atendimento', 'CONCLUIDO': 'Concluído',
+            'NAO_COMPARECEU': 'Não compareceu', 'CANCELADA': 'Cancelada',
+        }
+        for status, label in labels.items():
+            with self.subTest(status=status):
+                api_get.return_value = Mock(status_code=200, json=lambda: {
+                    'numero': 'A042', 'botao_nome': 'Tributos', 'status': status,
+                    'senhas_na_frente': 3, 'ultima_chamada_numero': 'A038',
+                    'ultima_chamada_guiche': '2',
+                })
+                response = self.client.get('/acompanhar-senha/42/')
+                self.assertContains(response, 'A042')
+                self.assertContains(response, label)
+                self.assertContains(response, 'A038')
+                self.assertContains(response, 'Guichê 2')
+                self.assertContains(response, 'location.reload(); }, 5000)')
+                if status == 'AGUARDANDO':
+                    self.assertContains(response, 'Pessoas na sua frente')
+                else:
+                    self.assertNotContains(response, 'Pessoas na sua frente')
+                if status in ('CHAMADA', 'ATENDENDO'):
+                    self.assertContains(response, 'Dirija-se ao guichê.')
+        api_get.return_value = Mock(status_code=404)
+        response = self.client.get('/acompanhar-senha/42/')
+        self.assertContains(response, 'Senha não encontrada.')
+        self.assertNotContains(response, 'location.reload()')
+
+
+class DemoPopulationTests(TestCase):
+    def test_demo_load_requires_preview_settings(self):
+        with override_settings(PORTAL_DEMO=False):
+            with self.assertRaises(CommandError):
+                call_command('popular_demo', stdout=StringIO())
+        self.assertFalse(Servico.objects.exists())
+        self.assertFalse(NoticiasFazenda.objects.exists())
+
+    def test_demo_load_is_complete_repeatable_and_preserves_edits(self):
+        from agenda_tributaria.models import AgendaTributaria
+        from .models import AcessoRapido, LinkRodape, PaginasRelacionadas
+        models = [Servico, NoticiasFazenda, Classe_Formulario, Formularios,
+                  AgendaTributaria, AcessoRapido, PaginasRelacionadas, LinkRodape]
+        with TemporaryDirectory() as media, override_settings(PORTAL_DEMO=True, MEDIA_ROOT=media):
+            call_command('popular_demo', stdout=StringIO())
+            counts = [model.objects.count() for model in models]
+            self.assertEqual(counts, [6, 6, 6, 27, 3, 3, 4, 5])
+            for document in Formularios.objects.all():
+                self.assertTrue(document.arquivo.storage.exists(document.arquivo.name))
+            for news in NoticiasFazenda.objects.all():
+                self.assertTrue(news.banner_pequeno.storage.exists(news.banner_pequeno.name))
+            service = Servico.objects.get(titulo='Tributos Municipais')
+            service.descricao = 'Descrição revisada pelo administrador'
+            service.save()
+            config = SiteConfiguracao.objects.get(pk=1)
+            config.telefone = 'Contato personalizado'
+            config.save()
+            call_command('popular_demo', stdout=StringIO())
+            self.assertEqual([model.objects.count() for model in models], counts)
+            service.refresh_from_db()
+            config.refresh_from_db()
+            self.assertEqual(service.descricao, 'Descrição revisada pelo administrador')
+            self.assertEqual(config.telefone, 'Contato personalizado')
+            self.assertFalse(get_user_model().objects.filter(is_staff=True).exists())
+            self.assertFalse(AgendaTributaria.objects.filter(titulo__startswith='Demonstração').exists())
+
+
+    def test_home_keeps_reference_services_and_nfse_in_news(self):
+        import json
+        from pathlib import Path
+        from bs4 import BeautifulSoup
+        from django.conf import settings
+        reference = json.loads((Path(settings.BASE_DIR) / 'financas/management/commands/portal_reference.json').read_text(encoding='utf-8'))
+        with TemporaryDirectory() as media, override_settings(PORTAL_DEMO=True, MEDIA_ROOT=media):
+            call_command('popular_demo', stdout=StringIO())
+            response = self.client.get('/')
+            self.assertEqual(response.status_code, 200)
+            page = BeautifulSoup(response.content, 'html.parser')
+            cards = page.select('#servicos .service-card')
+            self.assertEqual([card.find('h3').get_text() for card in cards], [item['title'] for item in reference['services']])
+            self.assertEqual(cards[0].name, 'button')
+            self.assertIsNone(cards[0].select_one('.card-arrow'))
+            for card in cards[1:-1]:
+                self.assertEqual(card.get('target'), '_blank')
+                self.assertIsNotNone(card.select_one('.card-arrow'))
+            self.assertIsNone(cards[-1].get('target'))
+            self.assertIsNone(cards[-1].select_one('.card-arrow'))
+            for card, item in zip(cards[1:], reference['services'][1:]):
+                self.assertEqual(card['href'], item['url'])
+            self.assertFalse(page.select('.digital-feature, .hero-shortcuts'))
+            self.assertFalse(page.select('#portal-navigation a[href="/nfs-e/"]'))
+            self.assertEqual(len(page.select('#noticias .news-card')), 7)
+            self.assertEqual(len(page.select('#noticias .carousel-slide')), 3)
+            self.assertEqual(page.select_one('#noticias .news-card[href="/nfs-e/"] h3').get_text(), 'Migração para a NFS-e Nacional')
+            self.assertTrue(page.select('#noticias a[href="/noticia/emissao-de-nota-fiscal/"]'))
+            self.assertLess(str(page).index('id="servicos"'), str(page).index('id="noticias"'))
+            self.assertLess(str(page).index('id="noticias"'), str(page).index('id="agenda"'))
+            self.assertTrue(page.select('#portal-navigation a[href="/noticias/"]'))
+
+
+    def test_menu_opens_populated_pages_without_home_anchors(self):
+        from bs4 import BeautifulSoup
+        with TemporaryDirectory() as media, override_settings(PORTAL_DEMO=True, MEDIA_ROOT=media):
+            call_command('popular_demo', stdout=StringIO())
+            for path in ['/', '/servicos/', '/noticias/', '/agenda/', '/formularios/']:
+                with self.subTest(path=path):
+                    response = self.client.get(path)
+                    self.assertEqual(response.status_code, 200)
+                    page = BeautifulSoup(response.content, 'html.parser')
+                    links = page.select('#portal-navigation a')
+                    self.assertTrue(all('#' not in link['href'] for link in links))
+                    self.assertTrue(page.select_one(f'#portal-navigation a[href="{path}"][aria-current="page"]'))
+            services = BeautifulSoup(self.client.get('/servicos/').content, 'html.parser')
+            self.assertEqual(len(services.select('.service-card')), 6)
+            self.assertTrue(services.select_one('dialog#tributosModal'))
+            news = BeautifulSoup(self.client.get('/noticias/').content, 'html.parser')
+            self.assertEqual(len(news.select('.news-card')), 7)
+            self.assertTrue(news.select_one('.news-card[href="/nfs-e/"]'))
+            response = self.client.get('/agenda/')
+            self.assertContains(response, '10ª parcela')
+            self.assertContains(response, 'calendar-grid')
+            self.assertEqual(self.client.get('/agenda/api/?data=2026-12-10').status_code, 200)
+            self.assertEqual(self.client.get('/agenda/api-calendario/?mes=12&ano=2026').status_code, 200)
+            related = BeautifulSoup(self.client.get('/').content, 'html.parser')
+            self.assertEqual(len(related.select('.related-link')), 4)
+
+    def test_calendar_pages_validate_dates_and_handle_short_months(self):
+        for path in ['/', '/agenda/']:
+            with self.subTest(path=path):
+                self.assertEqual(self.client.get(path, {'mes': 2, 'ano': 2027}).status_code, 200)
+                self.assertEqual(self.client.get(path, {'mes': 13, 'ano': 2026}).status_code, 404)
+                self.assertEqual(self.client.get(path, {'mes': 2, 'ano': 2026, 'dia': 31}).status_code, 404)
+
+
+class LocalPopulationTests(TestCase):
+    def test_populates_configured_local_database_without_preview_settings(self):
+        with TemporaryDirectory() as media, override_settings(PORTAL_DEMO=False, MEDIA_ROOT=media):
+            call_command('popular_local', stdout=StringIO())
+            self.assertEqual(Servico.objects.count(), 6)
+            self.assertEqual(Formularios.objects.count(), 27)
+            call_command('popular_local', stdout=StringIO())
+            self.assertEqual(Servico.objects.count(), 6)
+            self.assertEqual(Formularios.objects.count(), 27)
+
+    def test_local_command_checks_mysql_host(self):
+        from .management.commands.popular_local import Command
+        with patch('financas.management.commands.popular_local.settings') as local_settings:
+            local_settings.DATABASES = {'default': {'ENGINE': 'django.db.backends.mysql', 'HOST': 'localhost'}}
+            Command().validate_database()
+            local_settings.DATABASES['default']['HOST'] = 'db.example.invalid'
+            with self.assertRaises(CommandError):
+                Command().validate_database()

@@ -1,0 +1,13 @@
+{
+  "generator": "ImageGen integrado",
+  "assets": [
+    {
+      "path": "financas/static/images/editorial/servicos-digitais.webp",
+      "prompt": "Use case: stylized-concept. Asset type: editorial illustration for a Brazilian municipal finance public services portal, landscape 3:2. Create a sophisticated tactile 3D paper-and-ceramic still life about digital public services: a modest open laptop with a blank blue screen showing only a simple white checkmark, two folded white paper documents, a blue folder, and a small ceramic potted green plant, arranged on warm off-white architectural steps. Refined editorial art direction, realistic soft studio daylight from top-left, matte materials, gentle grounded shadows. Restrained palette: institutional royal blue #0066cc, navy #10385b, warm white, pale sky blue with small natural green accent. Asymmetric composition with objects concentrated on the right half, generous clean negative space on the left, no gradients painted into the background, no bubble icons, no exaggerated toy appearance. No text, no letters, no numerals, no logos, no currency or invented government seals. Premium civic institutional website illustration, crisp beautiful material detail, horizontal composition."
+    },
+    {
+      "path": "financas/static/images/editorial/documentos-digitais.webp",
+      "prompt": "Use case: stylized-concept. Asset type: landscape editorial cover for a Brazilian municipal government digital documents portal. Premium realistic studio still life of a deep institutional blue document folder, neatly stacked blank warm-white papers, a brushed silver pen, and an abstract translucent blue glass document-shaped panel. Matte paper and ceramic materials, tactile details, restrained contemporary art direction matching a refined civic website. On warm off-white architectural podium with pale blue backdrop and a small soft plant shadow. Three-quarter perspective, softly directional daylight, beautiful grounded shadows. Institutional palette royal blue #0066cc, dark navy #10385b, white and pale blue, no purple. Fill composition attractively, horizontal 3:2 layout. No text, no letters, no readable data, no seals, no logos, no floating money, no cartoon characters. Editorial metaphor for forms and citizen services."
+    }
+  ]
+}

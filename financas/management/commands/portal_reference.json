@@ -1,0 +1,269 @@
+{
+  "source": "https://fazenda.pmnf.rj.gov.br/",
+  "captured_on": "2026-12-08",
+  "services": [
+    {
+      "title": "Tributos Municipais",
+      "description": "IPTU, ITBI, ISS, e Taxas",
+      "icon": "fa-landmark",
+      "url": "#"
+    },
+    {
+      "title": "Transparência",
+      "description": "",
+      "icon": "fa-chart-column",
+      "url": "https://novafriburgo-rj.portaltp.com.br/"
+    },
+    {
+      "title": "Certidões Municipais",
+      "description": "",
+      "icon": "fa-file-circle-check",
+      "url": "https://gpi18.cloud.el.com.br/ServerExec/acessoBase/?idPortal=008D9DCE8EF2707B45F47C2AD10B38E2&idFunc=f452dd1d-392b-4929-88b3-1116265adebb"
+    },
+    {
+      "title": "Processos",
+      "description": "Sistema GPI",
+      "icon": "fa-list-check",
+      "url": "https://gpi18.cloud.el.com.br/ServerExec/acessoBase/?idPortal=008D9DCE8EF2707B45F47C2AD10B38E2"
+    },
+    {
+      "title": "Domicílio Tributário Eletrônico",
+      "description": "",
+      "icon": "fa-envelope-open-text",
+      "url": "https://gpi18.cloud.el.com.br/ServerExec/acessoBase/?idPortal=008D9DCE8EF2707B45F47C2AD10B38E2&idFunc=c1510b3f-fb48-4b5b-8671-97fc833a0048"
+    },
+    {
+      "title": "Formulários e Declarações",
+      "description": "",
+      "icon": "fa-folder-open",
+      "url": "/formularios/"
+    }
+  ],
+  "articles": [
+    {
+      "slug": "iptu-2026",
+      "title": "IPTU 2026",
+      "summary": "Prefeitura de Nova Friburgo divulga Calendário Fiscal 2026.",
+      "date": "2026-01-08",
+      "thumbnail": "noticias/thumbnails/2026/05/WhatsApp_Image_2026-01-08_at_10.46.34.jpeg",
+      "banner": "noticias/banners/2026/05/WhatsApp_Image_2026-01-08_at_10.47.46_XT7OgZV.jpeg",
+      "body": "<p>Esta publicação apresenta o calendário fiscal do exercício de 2026. Para verificar datas, regras e condições de pagamento, consulte o comunicado oficial da Secretaria Municipal de Fazenda.</p><p><a href=\"https://fazenda.pmnf.rj.gov.br/noticia/iptu-2026/\" target=\"_blank\" rel=\"noopener noreferrer\">Consultar a publicação completa no portal atual</a></p>"
+    },
+    {
+      "slug": "emissao-de-nota-fiscal",
+      "title": "Emissão de Nota Fiscal",
+      "summary": "Comunicado – Emissão de Nota Fiscal de Serviços Eletrônica (NFS-e)",
+      "date": "2026-01-08",
+      "thumbnail": "noticias/thumbnails/2026/05/banner_x1itr0s.png",
+      "banner": "noticias/banners/2026/05/carrossel_fiSUTNo.png",
+      "body": "<p>Esta publicação reúne as orientações da Secretaria Municipal de Fazenda sobre a emissão da NFS-e e o acesso ao Emissor Nacional.</p><p><a href=\"https://www.nfse.gov.br/EmissorNacional/Login?ReturnUrl=%2fEmissorNacional\">Acessar o Emissor Nacional</a></p><p><a href=\"/cadastramento/\">Passo a passo para o cadastramento no Emissor Nacional</a></p><p><a href=\"https://fazenda.pmnf.rj.gov.br/noticia/emissao-de-nota-fiscal/\" target=\"_blank\" rel=\"noopener noreferrer\">Consultar a publicação completa no portal atual</a></p>"
+    }
+  ],
+  "form_groups": [
+    {
+      "key": "grupo1",
+      "name": "Alvará",
+      "documents": [
+        {
+          "title": "Requerimento de Alvará",
+          "file": "formularios/REQUERIMENTO_DE_ALVARA.pdf"
+        },
+        {
+          "title": "Requerimento de Baixa de Débito",
+          "file": "formularios/REQUERIMENTO_DE_BAIXA_DE_DEBITO.pdf"
+        },
+        {
+          "title": "Requerimento de Certidão de ISS e Alvará",
+          "file": "formularios/REQUERIMENTO_DE_CERTIDAO_DE_ISS_E_ALVARA.pdf"
+        },
+        {
+          "title": "Requerimento de Revisão de Taxa de Alvará",
+          "file": "formularios/REQUERIMENTO_DE_REVISAO_DE_TAXA_DE_ALVARA.pdf"
+        },
+        {
+          "title": "Requerimento para Autônomo",
+          "file": "formularios/REQUERIMENTO_PARA_AUTÔNOMO.pdf"
+        }
+      ]
+    },
+    {
+      "key": "grupo2",
+      "name": "Certidões e Averbações",
+      "documents": [
+        {
+          "title": "Requerimento de Averbação de Escritura",
+          "file": "formularios/REQUERIMENTO_DE_AVERBACAO_DE_ESCRITURA.pdf"
+        },
+        {
+          "title": "Requerimento de Certidão",
+          "file": "formularios/12_FEV_REQUERIMENTO_DE_CERTIDAO.pdf"
+        }
+      ]
+    },
+    {
+      "key": "grupo3",
+      "name": "IPTU/FORO",
+      "documents": [
+        {
+          "title": "Requerimento de Autorização para Vistoria Predial",
+          "file": "formularios/REQUERIMENTO_DE_AUTORIZACAO_VISTORIA_PREDIAL.pdf"
+        },
+        {
+          "title": "Requerimento de Autorização para Vistoria Predial – Demolição",
+          "file": "formularios/REQUERIMENTO_DE_AUTORIZACAO_VISTORIA_PREDIAL_-_DEMOLICAO.pdf"
+        },
+        {
+          "title": "Requerimento de Inclusão de Possuidor",
+          "file": "formularios/REQUERIMENTO_DE_INCLUSAO_DE_POSSUIDOR.pdf"
+        },
+        {
+          "title": "Requerimento de Recolhimento de Tributos",
+          "file": "formularios/REQUERIMENTO_DE_RECOLHIMENTO_DE_TRIBUTOS.pdf"
+        },
+        {
+          "title": "Requerimento de Revisão de IPTU",
+          "file": "formularios/REQUERIMENTO_DE_REVISAO_DE_IPTU.pdf"
+        }
+      ]
+    },
+    {
+      "key": "grupo4",
+      "name": "Isenção/Imunidade",
+      "documents": [
+        {
+          "title": "Requerimento de Imunidade Tributária",
+          "file": "formularios/REQUERIMENTO_DE_IMUNIDADE_TRIBUTARIA.pdf"
+        },
+        {
+          "title": "Requerimento de Isenção – Não Incidência Tributária",
+          "file": "formularios/12_FEV_REQUERIMENTO_DE_ISENCAO_NAO_INCIDENCIA_TRIBUTARIA-1.pdf"
+        },
+        {
+          "title": "Requerimento de Isenção Parcial – Tombamento",
+          "file": "formularios/REQUERIMENTO_DE_ISENCAO_PARCIAL_TOMBAMENTO.pdf"
+        }
+      ]
+    },
+    {
+      "key": "grupo5",
+      "name": "ITBI",
+      "documents": [
+        {
+          "title": "Requerimento de Incidência de ITBI",
+          "file": "formularios/REQUERIMENTO_DE_INCIDENCIA_DE_ITBI.pdf"
+        },
+        {
+          "title": "Requerimento de Revisão de ITBI",
+          "file": "formularios/REQUERIMENTO_DE_REVISÃO_DE_ITBI_1.pdf"
+        }
+      ]
+    },
+    {
+      "key": "grupo6",
+      "name": "Requerimentos Diversos",
+      "documents": [
+        {
+          "title": "Declaração de Isenção do Imposto de Renda Pessoa Física (IRPF)",
+          "file": "formularios/DECLARACAO_ISENCAO_IRPF.pdf"
+        },
+        {
+          "title": "Declaração de Residência",
+          "file": "formularios/DECLARACAO_DE_RESIDENCIA.pdf"
+        },
+        {
+          "title": "Pedido de Gratuidade de Justiça",
+          "file": "formularios/PEDIDO_DE_GRATUIDADE_DE_JUSTICA.pdf"
+        },
+        {
+          "title": "Procuração – Modelo Advogado",
+          "file": "formularios/PROCURACAO_-_MODELO_ADVOGADO.pdf"
+        },
+        {
+          "title": "Procuração – Modelo Geral",
+          "file": "formularios/PROCURACAO_-_MODELO_GERAL.pdf"
+        },
+        {
+          "title": "Requerimento de Adesão",
+          "file": "formularios/REQUERIMENTO_DE_ADESAO.pdf"
+        },
+        {
+          "title": "Requerimento de Atualização Cadastral",
+          "file": "formularios/REQUERIMENTO_DE_ATUALIZACAO_CADASTRAL.pdf"
+        },
+        {
+          "title": "Requerimento de Solicitação – Logradouro",
+          "file": "formularios/REQUERIMENTO_DE_SOLICITACAO_-_LOGRADOURO-1.pdf"
+        },
+        {
+          "title": "Requerimento de Certidão de Logradouro",
+          "file": "formularios/REQUERIMENTO_DE_SOLICITAÇÃO_-_LOGRADOURO.pdf"
+        },
+        {
+          "title": "Solicitação de Prescrição – Falecido",
+          "file": "formularios/SOLICITAÇÃO_DE_PRESCRIÇÃO_-_FALECIDO_5NyF2aV.pdf"
+        }
+      ]
+    }
+  ],
+  "quick_access": [
+    {
+      "title": "PORTAL DA TRANSPARÊNCIA",
+      "url": "https://novafriburgo-rj.portaltp.com.br/",
+      "icon": "fa-solid fa-chart-line"
+    },
+    {
+      "title": "DIÁRIO OFICIAL",
+      "url": "https://diario.novafriburgo.rj.gov.br/",
+      "icon": "fa-regular fa-newspaper"
+    },
+    {
+      "title": "LEGISLAÇÃO",
+      "url": "https://novafriburgo-rj.portaltp.com.br/consultas/consolidacao.aspx",
+      "icon": "fa-solid fa-scale-balanced"
+    }
+  ],
+  "footer_links": [
+    {
+      "title": "Prefeitura Municipal de Nova Friburgo",
+      "url": "https://www.pmnf.rj.gov.br/",
+      "kind": "PLATAFORMA"
+    },
+    {
+      "title": "Enfermagem",
+      "url": "http://enfermagem.pmnf.rj.gov.br/",
+      "kind": "SISTEMA"
+    },
+    {
+      "title": "Sala do Empreendedor",
+      "url": "https://portaldoempreendedor.pmnf.rj.gov.br/",
+      "kind": "SISTEMA"
+    },
+    {
+      "title": "Secretaria de Cultura",
+      "url": "https://culturanf.novafriburgo.rj.gov.br/",
+      "kind": "SISTEMA"
+    },
+    {
+      "title": "PDEE",
+      "url": "http://pdee.pmnf.rj.gov.br/",
+      "kind": "SISTEMA"
+    }
+  ],
+  "agenda": [
+    {
+      "date": "2026-12-10",
+      "title": "FORO",
+      "description": "- Cota única sem desconto"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "IPTU e Taxa de Coleta de Lixo Domiciliar",
+      "description": "- 10ª parcela"
+    },
+    {
+      "date": "2026-12-20",
+      "title": "ISS para Sociedade Uniprofissional",
+      "description": "- 10ª parcela"
+    }
+  ]
+}

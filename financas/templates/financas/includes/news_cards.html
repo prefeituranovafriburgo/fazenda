@@ -1,0 +1,7 @@
+{% load static %}
+<div class="news-grid">
+      {% for noticia in noticias %}
+      <a href="{% url 'financas:noticia_detalhe' noticia.slug %}" class="news-card"><div class="news-image">{% if noticia.banner_pequeno %}<img src="{{ noticia.banner_pequeno.url }}" alt="" loading="lazy" width="400" height="216">{% endif %}</div><div class="news-content"><time class="news-date" datetime="{{ noticia.dt_inclusao|date:'c' }}">{{ noticia.dt_inclusao|date:'d/m/Y' }}</time><h3 class="news-title">{{ noticia.titulo }}</h3><p class="news-desc">{{ noticia.resumo|striptags }}</p><span class="news-read">Leia mais <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></a>
+      {% endfor %}
+      <a href="{% url 'financas:nfse' %}" class="news-card"><div class="news-image"><img src="{% static 'images/nfselogo.png' %}" alt="" loading="lazy" width="400" height="216"></div><div class="news-content"><time class="news-date" datetime="2025-06-12">12/06/2025</time><h3 class="news-title">Migração para a NFS-e Nacional</h3><p class="news-desc">Com a Reforma Tributária, a emissão de nota fiscal eletrônica passará a ocorrer por meio do emissor nacional. Prepare-se para a transição.</p><span class="news-read">Leia mais <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div></a>
+    </div>

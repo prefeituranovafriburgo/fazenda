@@ -1,0 +1,5 @@
+{% load extras %}
+<article class="agenda-item">
+  <h3 class="agenda-item-title">{{ item.titulo }}</h3>
+  <ul class="agenda-details">{% for line in item.descricao|agenda_lines %}<li>{{ line }}</li>{% endfor %}</ul>
+</article>

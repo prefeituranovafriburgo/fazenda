@@ -1,0 +1,3 @@
+<nav class="quick-grid" aria-label="Acesso rápido">
+  {% for item in acessos_rapidos %}<a href="{{ item.link }}"><i class="{{ item.icone }}" aria-hidden="true"></i><span>{{ item.titulo|lower|capfirst }}</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>{% endfor %}
+</nav>

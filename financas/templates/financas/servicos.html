@@ -1,0 +1,10 @@
+{% extends 'template_new.html' %}
+{% block title %}Serviços ao cidadão · Fazenda de Nova Friburgo{% endblock %}
+{% block main %}
+<section class="inner-page"><div class="container">
+  {% include 'financas/includes/page_header.html' with page_title='Serviços ao cidadão' page_description='Encontre os serviços da Secretaria de Fazenda e acesse os sistemas oficiais de atendimento.' eyebrow='COMO PODEMOS AJUDAR?' %}
+  {% include 'financas/includes/service_cards.html' %}
+  {% include 'financas/includes/tributos_modal.html' %}
+</div></section>
+{% endblock %}
+{% block contact_section %}{% endblock %}

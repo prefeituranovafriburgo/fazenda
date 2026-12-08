@@ -1,0 +1,9 @@
+{% extends 'template_new.html' %}
+{% block title %}Notícias · Fazenda de Nova Friburgo{% endblock %}
+{% block main %}
+<section class="inner-page"><div class="container">
+  {% include 'financas/includes/page_header.html' with page_title='Notícias e comunicados' page_description='Acompanhe as publicações da Secretaria de Fazenda, informações sobre tributos e orientações para o seu atendimento.' eyebrow='FAZENDA INFORMA' %}
+  {% include 'financas/includes/news_cards.html' %}
+</div></section>
+{% endblock %}
+{% block contact_section %}{% endblock %}

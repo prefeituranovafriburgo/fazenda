@@ -1,0 +1,10 @@
+{% extends 'template_new.html' %}
+{% block title %}Agenda tributária · Fazenda de Nova Friburgo{% endblock %}
+{% block main %}
+<section class="inner-page"><div class="container">
+  {% include 'financas/includes/page_header.html' with page_title='Agenda tributária' page_description='Consulte os compromissos do mês. Escolha uma data para ver as obrigações registradas no calendário.' eyebrow='ACOMPANHE AS DATAS' %}
+  {% include 'financas/includes/calendar_widget.html' %}
+  <div class="calendar-help"><i class="fa-regular fa-circle-question" aria-hidden="true"></i><div><h2>Como consultar a agenda</h2><p>Use as setas para navegar entre os meses. As datas com um ponto azul possuem obrigações cadastradas. Selecione o dia para visualizar os detalhes.</p><a href="{% url 'financas:servicos_lista' %}">Acessar os serviços da Fazenda <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></div>
+</div></section>
+{% endblock %}
+{% block contact_section %}{% endblock %}

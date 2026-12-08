@@ -58,6 +58,52 @@ python manage.py collectstatic --noinput
 ```
 
 
+## Preencher o banco local do servidor
+
+Com o ambiente virtual do projeto ativo, use as configurações normais:
+
+```powershell
+python manage.py popular_local
+```
+
+O comando preenche o banco configurado em `settings.settings` (MySQL em localhost
+ou SQLite), incluindo serviços, notícias, formulários, agenda, páginas relacionadas
+e links. Pode ser executado novamente sem duplicar os cadastros ou substituir
+edições existentes. Não use `--settings=settings.preview` para preencher o banco
+utilizado pelo seu servidor local na porta 8000.
+
+## Prévia visual com conteúdo
+
+Para avaliar o portal com conteúdo completo em um banco local separado:
+
+```powershell
+python manage.py migrate --settings=settings.preview
+python manage.py popular_demo --settings=settings.preview
+python manage.py runserver 127.0.0.1:8768 --settings=settings.preview
+```
+
+A prévia mantém o banco e os arquivos em `.preview/`, sem depender das credenciais
+do ambiente principal. A carga mantém os seis serviços, duas notícias de referência,
+27 PDFs nas seis categorias originais, três acessos rápidos e os links institucionais
+do [portal atual](https://fazenda.pmnf.rj.gov.br/), consultado em 08/12/2026. Para
+visualizar todas as áreas preenchidas, acrescenta quatro publicações de demonstração
+com textos completos e quatro páginas relacionadas. O card de migração para NFS-e
+continua na área de notícias e leva a `/nfs-e/`.
+
+As notícias de referência possuem textos de orientação e links para a publicação
+original. As publicações complementares identificam o autor como conteúdo de demonstração.
+A agenda reproduz os registros públicos consultados para dezembro de 2026. Não são
+criados prazos fictícios. A fila usa dados de exemplo somente nessa configuração.
+Executar a carga novamente não duplica os cadastros nem substitui edições existentes.
+O comando recusa execução quando `PORTAL_DEMO` não está habilitado.
+
+O menu superior e os links de navegação abrem páginas próprias: `/servicos/`,
+`/noticias/`, `/agenda/` e `/formularios/`. O calendário e os cartões compartilham
+os mesmos componentes da página inicial. As APIs da agenda mantêm seus endereços.
+
+As artes editoriais criadas durante a exploração visual foram preservadas em
+`financas/static/images/editorial/`, com os prompts em `assets.json`.
+
 ## Visitantes e VLibras
 
 O VLibras está disponível em todas as páginas públicas e no painel administrativo,

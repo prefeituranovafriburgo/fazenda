@@ -1,0 +1,70 @@
+{
+  "service_descriptions": {
+    "Tributos Municipais": "Acesse as opções de IPTU, ITBI, ISS e taxas municipais.",
+    "Transparência": "Consulte as informações públicas e os dados da gestão municipal.",
+    "Certidões Municipais": "Acesse o sistema de consulta e emissão de certidões do município.",
+    "Processos": "Entre no Sistema GPI para acessar os processos e serviços disponíveis.",
+    "Domicílio Tributário Eletrônico": "Acesse o canal oficial de comunicação eletrônica com o contribuinte.",
+    "Formulários e Declarações": "Encontre os modelos e documentos para preparar seu atendimento."
+  },
+  "articles": [
+    {
+      "slug": "previa-formularios-digitais",
+      "title": "Formulários digitais: prepare seus documentos antes do atendimento",
+      "summary": "Conheça as categorias disponíveis no portal e organize os documentos do seu requerimento.",
+      "date": "2026-01-07",
+      "image": "editorial/documentos-digitais.webp",
+      "body": "<p>Preparar os documentos antes do atendimento ajuda a organizar as informações do seu requerimento. O portal reúne os modelos utilizados nos processos da Secretaria Municipal de Fazenda, separados por assunto.</p><h2>Encontre o formulário que corresponde ao seu pedido</h2><p>Acesse a página de Formulários e Declarações e abra uma categoria. Você encontrará opções relacionadas a alvará, certidões e averbações, IPTU e Foro, isenção e imunidade, ITBI e requerimentos diversos.</p><p>Escolha o documento pelo título e abra o PDF. Leia as orientações do próprio formulário antes de preencher os campos. Os documentos complementares podem variar conforme o pedido.</p><h2>Confira as informações antes de imprimir</h2><p>Verifique os dados de identificação, os contatos informados e os campos solicitados no modelo. Caso o PDF permita preenchimento digital, salve uma cópia e confira o arquivo novamente antes da impressão.</p><p>Se precisar de orientação sobre o processo, utilize os canais oficiais da Secretaria de Fazenda.</p><p><a href=\"/formularios/\">Acessar formulários e declarações</a></p>"
+    },
+    {
+      "slug": "previa-canais-atendimento",
+      "title": "Precisou de orientação? Conheça os canais de atendimento",
+      "summary": "Saiba onde encontrar os contatos da Secretaria de Fazenda e os caminhos para esclarecer dúvidas.",
+      "date": "2026-01-06",
+      "image": "editorial/servicos-digitais.webp",
+      "body": "<p>Nem sempre uma dúvida pode ser resolvida apenas com a leitura de um formulário. Por isso, o portal mantém os canais de atendimento da Secretaria de Fazenda acessíveis em todas as páginas.</p><h2>Fale com a Fazenda</h2><p>O botão de atendimento direciona para o canal de WhatsApp já utilizado pelo portal. Para facilitar a orientação, tenha em mãos o assunto do pedido e as informações necessárias para identificar seu atendimento.</p><p>O telefone institucional apresentado no site é (22) 2525-9100. A Secretaria está localizada na Avenida Alberto Braune, 225, no Centro de Nova Friburgo.</p><h2>Encontre primeiro as informações do seu assunto</h2><p>Na página de Serviços ao cidadão estão reunidos os acessos aos sistemas municipais. A área de Notícias traz comunicados e orientações; a de Formulários permite consultar os documentos disponíveis.</p><p>Para informações específicas sobre uma solicitação, busque orientação pelo canal oficial de atendimento.</p><p><a href=\"https://wa.me/552225259100\">Falar com a Fazenda pelo WhatsApp</a></p>"
+    },
+    {
+      "slug": "previa-organizar-requerimento",
+      "title": "Organize seu requerimento e confira as informações do pedido",
+      "summary": "Veja como localizar um modelo e preparar as informações solicitadas nos documentos.",
+      "date": "2026-01-05",
+      "image": "editorial/documentos-digitais.webp",
+      "body": "<p>Um requerimento reúne informações sobre o pedido do contribuinte. Antes de apresentá-lo, vale conferir se o modelo selecionado corresponde ao assunto que você deseja tratar.</p><h2>Comece pelo assunto do pedido</h2><p>Use as categorias de formulários para localizar o documento. Leia o título, as instruções de preenchimento e a relação de documentos indicada no arquivo. Cada modelo pode solicitar informações diferentes.</p><h2>Separe e confira os documentos</h2><p>Organize as informações necessárias para preencher os campos do requerimento. Confira os dados de contato para que estejam atualizados e revise os anexos indicados pelo próprio formulário.</p><p>Ao salvar uma cópia digital, utilize um nome que permita reconhecer facilmente o documento. Antes de imprimir, abra o arquivo salvo e verifique se os campos preenchidos aparecem corretamente.</p><h2>Precisa de ajuda?</h2><p>Os canais de atendimento da Secretaria de Fazenda podem orientar sobre o assunto do seu pedido. Não utilize um modelo de outro processo sem antes confirmar se ele é adequado ao atendimento que procura.</p><p><a href=\"/formularios/\">Consultar os modelos disponíveis</a></p>"
+    },
+    {
+      "slug": "previa-servicos-municipais",
+      "title": "Conheça os caminhos para acessar os serviços municipais",
+      "summary": "Serviços, notícias, documentos e agenda: encontre o que precisa nas páginas do portal.",
+      "date": "2026-01-04",
+      "image": "editorial/servicos-digitais.webp",
+      "body": "<p>O portal reúne os principais caminhos de acesso aos serviços da Secretaria Municipal de Fazenda. A navegação mantém os destinos dos sistemas já utilizados no atendimento ao contribuinte.</p><h2>Serviços em um só lugar</h2><p>Na página de Serviços ao cidadão você encontra Tributos Municipais, Transparência, Certidões Municipais, Processos, Domicílio Tributário Eletrônico e Formulários e Declarações.</p><p>Ao escolher Tributos Municipais, uma janela apresenta as opções de acesso. Os demais serviços direcionam para a página correspondente ou para o sistema oficial responsável pelo atendimento.</p><h2>Informações também fazem parte do atendimento</h2><p>As orientações sobre emissão de nota fiscal e migração para a NFS-e Nacional permanecem na área de Notícias. Os formulários continuam organizados por categoria, com acesso aos documentos em PDF.</p><p>A Agenda tributária permite navegar pelos meses e consultar as obrigações registradas em cada data. Para esclarecer dúvidas sobre uma informação, utilize os canais oficiais da Secretaria de Fazenda.</p><p><a href=\"/servicos/\">Consultar todos os serviços</a></p>"
+    }
+  ],
+  "related_pages": [
+    {
+      "title": "Prefeitura de Nova Friburgo",
+      "url": "https://www.novafriburgo.rj.gov.br/",
+      "image": "media:paginasrelacionadas/Logo_pmnf.jpg"
+    },
+    {
+      "title": "Casa do Trabalhador",
+      "url": "https://casadotrabalhador.pmnf.rj.gov.br/",
+      "image": "media:paginasrelacionadas/cdt.jpeg"
+    },
+    {
+      "title": "Secretaria de Cultura",
+      "url": "https://culturanf.novafriburgo.rj.gov.br/",
+      "image": "static:brasao-nf.png"
+    },
+    {
+      "title": "Sala do Empreendedor",
+      "url": "https://portaldoempreendedor.pmnf.rj.gov.br/",
+      "image": "static:brasao-nf.png"
+    }
+  ],
+  "reference_article_bodies": {
+    "iptu-2026": "<h2>Calendário fiscal do exercício de 2026</h2><p>A publicação da Prefeitura de Nova Friburgo apresenta as informações do calendário fiscal de 2026. O comunicado reúne orientações sobre os tributos municipais, as modalidades de pagamento e os canais para consultar os documentos de arrecadação.</p><h2>Informações reunidas no comunicado</h2><p>O texto aborda IPTU, Taxa de Coleta de Lixo Domiciliar, ISSQN, taxas de licença, Foro e outras taxas municipais. As condições e datas de cada tributo devem ser verificadas na publicação e na legislação correspondente.</p><h2>Onde encontrar os acessos</h2><p>Na página de Serviços ao cidadão, escolha Tributos Municipais para visualizar os acessos aos sistemas. As opções permanecem organizadas por assunto, incluindo IPTU, Foro, ITBI, ISS e taxas.</p><p>Para esclarecer dúvidas sobre seu atendimento, utilize os contatos da Secretaria de Fazenda apresentados neste portal.</p><p><a href=\"/servicos/\">Consultar os serviços tributários</a></p><p><a href=\"https://fazenda.pmnf.rj.gov.br/noticia/iptu-2026/\" target=\"_blank\" rel=\"noopener noreferrer\">Ler o comunicado completo no portal atual</a></p>",
+    "emissao-de-nota-fiscal": "<h2>Orientações sobre a emissão da NFS-e</h2><p>O comunicado da Secretaria Municipal de Fazenda reúne as orientações aos prestadores de serviços sobre o uso do Emissor Nacional da Nota Fiscal de Serviços Eletrônica.</p><h2>Acesso ao Emissor Nacional</h2><p>O endereço de acesso indicado na publicação leva ao Portal Nacional da NFS-e. Consulte as orientações do próprio sistema para realizar a identificação e acessar o ambiente correspondente.</p><p><a href=\"https://www.nfse.gov.br/EmissorNacional/Login?ReturnUrl=%2fEmissorNacional\">Acessar o Emissor Nacional da NFS-e</a></p><h2>Primeiro acesso e cadastramento</h2><p>O portal da Fazenda mantém um guia com as etapas de cadastramento e imagens das telas. O material ajuda a localizar os campos solicitados durante o primeiro acesso.</p><p><a href=\"/cadastramento/\">Consultar o passo a passo para cadastramento</a></p><h2>Mais informações</h2><p>A página sobre a migração para o padrão nacional reúne materiais de apoio, documentação e links relacionados ao sistema.</p><p><a href=\"/nfs-e/\">Conhecer os materiais sobre a NFS-e Nacional</a></p><p><a href=\"https://fazenda.pmnf.rj.gov.br/noticia/emissao-de-nota-fiscal/\" target=\"_blank\" rel=\"noopener noreferrer\">Ler o comunicado completo no portal atual</a></p>"
+  }
+}

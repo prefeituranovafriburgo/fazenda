@@ -1,0 +1,19 @@
+<div id="agenda" data-calendar-api="{% url 'api_calendario' %}" data-agenda-api="{% url 'agenda_api' %}" data-selected-date="{{ data_selecionada|date:'Y-m-d' }}" data-month="{{ mes }}" data-year="{{ ano }}">
+    <div class="calendar-layout">
+      <div class="calendar-card">
+        <div class="calendar-header"><button type="button" class="cal-nav" id="btn-mes-anterior" aria-label="Mês anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><strong id="cal-titulo" aria-live="polite">{{ mes_nome }} de {{ ano }}</strong><button type="button" class="cal-nav" id="btn-mes-proximo" aria-label="Próximo mês"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div>
+        <div class="calendar-grid" id="calendar-grid" aria-label="Dias do mês">
+          <span class="calendar-weekday">Dom</span><span class="calendar-weekday">Seg</span><span class="calendar-weekday">Ter</span><span class="calendar-weekday">Qua</span><span class="calendar-weekday">Qui</span><span class="calendar-weekday">Sex</span><span class="calendar-weekday">Sáb</span>
+          {% for dia in dias_mes %}{% if dia == 0 %}<span aria-hidden="true"></span>{% else %}<button type="button" class="dia{% if dia == dia_selecionado %} active{% endif %}{% if dia in dias_com_obrigacao %} tem-obrigacao{% endif %}{% if dia == dia_hoje %} hoje{% endif %}" data-date="{{ ano }}-{{ mes|stringformat:'02d' }}-{{ dia|stringformat:'02d' }}" aria-label="{{ dia }} de {{ mes_nome }} de {{ ano }}{% if dia in dias_com_obrigacao %}, com obrigação tributária{% endif %}" aria-pressed="{% if dia == dia_selecionado %}true{% else %}false{% endif %}"{% if dia == dia_hoje %} aria-current="date"{% endif %}>{{ dia }}</button>{% endif %}{% endfor %}
+        </div>
+        <div class="calendar-legend"><i aria-hidden="true"></i> Data com obrigação tributária</div>
+      </div>
+      <div class="agenda-info{% if obrigacoes %} has-events{% endif %}" aria-live="polite" aria-atomic="true">
+        <span class="eyebrow">OBRIGAÇÕES DA DATA</span>
+        <div class="agenda-heading"><strong id="agenda-titulo">{{ data_selecionada|date:'j' }} de {{ data_selecionada|date:'F' }} de {{ data_selecionada|date:'Y' }}</strong><span class="agenda-count" id="agenda-count" {% if not obrigacoes %}hidden{% endif %}>{{ obrigacoes|length }} obrigaç{{ obrigacoes|length|pluralize:'ão,ões' }}</span></div>
+        <div id="agenda-container">{% for item in obrigacoes %}{% include 'financas/includes/agenda_item.html' %}{% empty %}{% include 'financas/includes/agenda_empty.html' %}{% endfor %}</div>
+        <template id="agenda-empty-template">{% include 'financas/includes/agenda_empty.html' %}</template>
+        <template id="agenda-item-template">{% include 'financas/includes/agenda_item.html' with item=None %}</template>
+      </div>
+    </div>
+</div>

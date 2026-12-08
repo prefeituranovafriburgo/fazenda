@@ -1,0 +1,14 @@
+{% load extras %}
+<div class="services-grid">
+      {% for servico in servicos %}
+      {% with external=servico.link|external_service_url:request %}
+      {% if forloop.first %}<button class="service-card" type="button" data-open-tributos aria-haspopup="dialog" aria-controls="tributosModal">{% else %}<a class="service-card" href="{{ servico.link }}" {% if external %}target="_blank" rel="noopener noreferrer"{% endif %}>{% endif %}
+        <span class="service-icon"><i class="fas {{ servico.icone }}" aria-hidden="true"></i></span>
+        <h3>{{ servico.titulo }}</h3>
+        <p>{{ servico.descricao }}</p>
+        {% if not forloop.first and external %}<i class="fa-solid fa-arrow-up-right-from-square card-arrow" aria-hidden="true"></i><span class="visually-hidden">Abre em nova aba</span>{% endif %}
+      {% if forloop.first %}</button>{% else %}</a>{% endif %}
+      {% endwith %}
+      {% empty %}<p class="empty-state">Os serviços estarão disponíveis aqui em breve.</p>{% endfor %}
+    </div>
+    <p class="service-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Alguns serviços direcionam para os sistemas oficiais de atendimento.</p>

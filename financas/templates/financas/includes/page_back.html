@@ -1,0 +1,5 @@
+  {% if request.resolver_match.url_name == 'noticia_detalhe' or request.resolver_match.url_name == 'nfse' %}
+  <a class="page-back" href="{% url 'financas:noticias_lista' %}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar às notícias</a>
+  {% else %}
+  <a class="page-back" href="{% url 'financas:home' %}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar ao início</a>
+  {% endif %}

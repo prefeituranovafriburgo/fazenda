@@ -7,6 +7,9 @@ from . import views
 app_name='financas'
 urlpatterns = [
     path('', views.index, name='home'),    
+    path('servicos/', views.servicos_lista, name='servicos_lista'),
+    path('noticias/', views.noticias_lista, name='noticias_lista'),
+    path('agenda/', views.agenda_tributaria, name='agenda'),
     path('noticia/<slug:slug>/', views.noticia_detalhe, name='noticia_detalhe'),
     
     path('nfs-e/', views.nfse, name='nfse'),     
