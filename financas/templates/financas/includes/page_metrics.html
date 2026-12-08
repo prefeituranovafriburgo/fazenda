@@ -1,0 +1,31 @@
+<aside class="fazenda-page-metrics" aria-label="Métricas administrativas desta página">
+  <strong>FAZENDA <span>/ VISITAS</span></strong>
+  <span>Pessoas que acessaram: <b>{{ visitas }}</b></span>
+</aside>
+<style>
+  .fazenda-page-metrics {
+    position: fixed;
+    z-index: 1100;
+    left: 16px;
+    bottom: 16px;
+    display: grid;
+    gap: 8px;
+    max-width: calc(100vw - 32px);
+    padding: 14px 18px;
+    border: 1px solid #c5ddf5;
+    border-left: 4px solid #0066cc;
+    border-radius: 10px;
+    background: #fff;
+    color: #34495e;
+    box-shadow: 0 6px 24px rgba(0, 76, 153, .18);
+    font: 500 12px/1.5 'Inter', system-ui, sans-serif;
+  }
+  .fazenda-page-metrics strong {
+    color: #004c99;
+    font-size: 11px;
+    letter-spacing: .05em;
+  }
+  .fazenda-page-metrics strong span { color: #495057; }
+  .fazenda-page-metrics b { color: #004c99; font-size: 16px; }
+  @media print { .fazenda-page-metrics { display: none; } }
+</style>

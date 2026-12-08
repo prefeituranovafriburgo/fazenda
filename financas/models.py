@@ -1,7 +1,25 @@
+import uuid
+
 from django.db import models
 from django.contrib.auth.models import User
 
 # Create your models here.
+class AcessoPagina(models.Model):
+    pagina = models.CharField('Página', max_length=255)
+    sessao_id = models.UUIDField('Sessão anônima', default=uuid.uuid4)
+    primeiro_acesso = models.DateTimeField('Primeiro acesso', auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['pagina', 'sessao_id'],
+                name='unique_fazenda_page_session',
+            ),
+        ]
+        verbose_name = 'Acesso de página'
+        verbose_name_plural = 'Acessos de páginas'
+
+
 class Servico(models.Model):
     class Meta:
         verbose_name = 'Serviço'

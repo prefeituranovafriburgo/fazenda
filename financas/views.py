@@ -135,15 +135,6 @@ def noticia_detalhe(request, slug):
     return render(request, 'financas/noticia_detalhe.html', context)
 
 
-def noticias_lista(request):
-    """Lista todas as notícias ativas"""
-    noticias = NoticiasFazenda.objects.filter(ativa=True).order_by('-dt_inclusao')
-    
-    context = {
-        'noticias': noticias,
-    }
-    return render(request, 'financas/noticias_lista.html', context)
-
 def formularios(request):
     classes = Classe_Formulario.objects.all()
     

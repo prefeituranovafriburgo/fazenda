@@ -58,6 +58,26 @@ python manage.py collectstatic --noinput
 ```
 
 
+## Visitantes e VLibras
+
+O VLibras está disponível em todas as páginas públicas e no painel administrativo,
+usando a mesma integração do projeto `natal_magico`.
+
+As páginas públicas registram um acesso por página e por sessão do navegador.
+Atualizações e parâmetros de consulta (como mês do calendário) não duplicam o
+acesso. O identificador é anônimo, em um cookie de sessão `HttpOnly` e `SameSite=Lax`;
+em HTTPS, o cookie também usa `Secure`. Não são armazenados IPs ou dados pessoais.
+
+Usuários com `is_staff` ou `is_superuser` veem o contador no canto inferior
+esquerdo de cada página pública e suas visitas não entram na contagem. APIs,
+arquivos, erros e páginas do admin não são contabilizados.
+
+Antes de iniciar a versão atualizada, aplique a migração do contador:
+
+```powershell
+python manage.py migrate
+```
+
 ## Observações e dicas rápidas
 
 - A configuração de envio de e-mail e chaves externas é controlada por `.envvars.yaml`.
