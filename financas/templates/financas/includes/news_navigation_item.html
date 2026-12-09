@@ -1,0 +1,9 @@
+{% load static %}
+<a class="news-story news-{{ direction }}" href="{% url 'financas:noticia_detalhe' item.slug %}" aria-label="{% if direction == 'prev' %}Notícia anterior{% else %}Próxima notícia{% endif %}: {{ item.titulo }}">
+  <span class="news-story-image">{% if item.banner_pequeno %}<img src="{{ item.banner_pequeno.url }}" onerror="this.onerror=null;this.src='{% static 'images/editorial/servicos-digitais.webp' %}';" alt="" width="88" height="88" loading="lazy">{% else %}<i class="fa-regular fa-newspaper" aria-hidden="true"></i>{% endif %}</span>
+  <span class="news-story-copy">
+    <span class="news-story-direction">{% if direction == 'prev' %}<i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Notícia anterior{% else %}Próxima notícia <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>{% endif %}</span>
+    <strong>{{ item.titulo }}</strong>
+    <time datetime="{{ item.dt_inclusao|date:'c' }}">{{ item.dt_inclusao|date:'d \d\e F \d\e Y' }}</time>
+  </span>
+</a>

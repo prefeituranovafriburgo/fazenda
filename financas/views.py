@@ -84,6 +84,10 @@ def agenda_tributaria(request):
     return render(request, 'financas/agenda.html', _calendar_context(request))
 
 
+def acessibilidade(request):
+    return render(request, 'financas/acessibilidade.html')
+
+
 def nfse(request):
     context = {
 

@@ -10,12 +10,13 @@ from django.http import HttpResponse, JsonResponse, StreamingHttpResponse
 from django.test import Client, RequestFactory, TestCase, modify_settings, override_settings
 from django.core.management import call_command
 from django.core.management.base import CommandError
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 
 from .middleware import ACCESS_SESSION_COOKIE, PublicPageMetricsMiddleware
 from .models import (
     AcessoPagina, Classe_Formulario, Formularios, NoticiasFazenda,
-    Servico, SiteConfiguracao,
+    Servico, SiteConfiguracao, PaginasRelacionadas,
 )
 
 
@@ -98,6 +99,7 @@ class PublicPageMetricsTests(TestCase):
             reverse('financas:cadastramento'),
             reverse('financas:servicos_lista'), reverse('financas:noticias_lista'),
             reverse('financas:agenda'),
+            reverse('financas:acessibilidade'),
             reverse('financas:noticia_detalhe', args=[self.noticia.slug]),
             reverse('financas:acompanhar_senha', args=[42]),
         ]
@@ -106,6 +108,9 @@ class PublicPageMetricsTests(TestCase):
                 response = self.client.get(url)
                 self.assertEqual(response.status_code, 200)
                 self.assertContains(response, 'https://vlibras.gov.br/app/vlibras-plugin.js', count=1)
+                self.assertContains(response, 'id="accessibility-panel"', count=1)
+                self.assertContains(response, 'href="#conteudo"')
+                self.assertContains(response, 'href="#rodape"')
                 self.assertTrue(AcessoPagina.objects.filter(pagina=url).exists())
         self.assertEqual(AcessoPagina.objects.count(), len(urls))
         # A atualização automática da fila usa o mesmo identificador.
@@ -122,6 +127,59 @@ class PublicPageMetricsTests(TestCase):
         self.assertContains(response, 'https://vlibras.gov.br/app/vlibras-plugin.js', count=1)
         self.assertNotContains(response, 'fazenda-page-metrics')
         self.assertEqual(AcessoPagina.objects.count(), 0)
+
+    def test_accessibility_guide_is_public_and_explains_limits_and_keyboard(self):
+        response = self.client.get(reverse('financas:acessibilidade'))
+        self.assertContains(response, 'Navegação por teclado')
+        self.assertContains(response, 'Page Up/Page Down')
+        self.assertContains(response, 'não representa uma certificação')
+        self.assertContains(response, 'name="portal-theme" value="dark"')
+        self.assertNotContains(response, 'class="contact-band"')
+
+    def test_related_page_admin_accepts_both_themes_and_optional_dark_image(self):
+        self.admin.is_superuser = True
+        self.admin.save()
+        self.client.force_login(self.admin)
+        gif = bytes.fromhex('47494638396101000100800000000000ffffff21f90401000000002c00000000010001000002024401003b')
+        with TemporaryDirectory() as media_root, override_settings(MEDIA_ROOT=media_root):
+            response = self.client.post(reverse('admin:financas_paginasrelacionadas_add'), {
+                'titulo': 'Página com dois temas', 'link': 'https://example.org/',
+                'imagem': SimpleUploadedFile('claro.gif', gif, content_type='image/gif'),
+                'imagem_escura': SimpleUploadedFile('escuro.gif', gif, content_type='image/gif'),
+                '_save': 'Salvar',
+            })
+            self.assertEqual(response.status_code, 302)
+            page = PaginasRelacionadas.objects.get(titulo='Página com dois temas')
+            original = page.imagem.name
+            home = self.client.get('/')
+            self.assertContains(home, page.imagem.url)
+            self.assertContains(home, page.imagem_escura.url)
+            self.assertContains(home, 'class="related-theme-dark"')
+            response = self.client.post(reverse('admin:financas_paginasrelacionadas_change', args=[page.pk]), {
+                'titulo': page.titulo, 'link': page.link,
+                'imagem_escura-clear': 'on', '_save': 'Salvar',
+            })
+            self.assertEqual(response.status_code, 302)
+            page.refresh_from_db()
+            self.assertFalse(page.imagem_escura)
+            self.assertEqual(page.imagem.name, original)
+            home = self.client.get('/')
+            self.assertContains(home, page.imagem.url)
+            self.assertNotContains(home, '<img class="related-theme-dark"')
+
+    @patch('financas.views.requests.get')
+    def test_queue_supports_pausing_updates_without_reloading_page(self, api_get):
+        api_get.return_value = Mock(status_code=200)
+        api_get.return_value.json.return_value = {
+            'numero': 'A012', 'status': 'AGUARDANDO', 'botao_nome': 'IPTU',
+            'senhas_na_frente': 3,
+        }
+        response = self.client.get(reverse('financas:acompanhar_senha', args=[42]))
+        self.assertContains(response, 'A012')
+        self.assertContains(response, 'Pausar atualizações')
+        self.assertContains(response, 'id="queue-live-panel"')
+        self.assertContains(response, 'js/queue.js')
+        self.assertNotContains(response, 'location.reload')
 
     def test_api_errors_head_and_post_are_not_tracked(self):
         self.assertEqual(self.client.get('/agenda/api/?data=2026-12-08').status_code, 200)
@@ -194,7 +252,9 @@ class PublicPageMetricsTests(TestCase):
                 self.assertContains(response, label)
                 self.assertContains(response, 'A038')
                 self.assertContains(response, 'Guichê 2')
-                self.assertContains(response, 'location.reload(); }, 5000)')
+                self.assertContains(response, 'js/queue.js')
+                self.assertContains(response, 'Pausar atualizações')
+                self.assertNotContains(response, 'location.reload')
                 if status == 'AGUARDANDO':
                     self.assertContains(response, 'Pessoas na sua frente')
                 else:

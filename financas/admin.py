@@ -10,7 +10,19 @@ class ServicoAdmin(admin.ModelAdmin):
 
 @admin.register(PaginasRelacionadas)
 class PaginasRelacionadasAdmin(admin.ModelAdmin):
-    list_display = ('titulo', 'link')
+    list_display = ('titulo', 'link', 'tem_imagem_escura')
+    search_fields = ('titulo',)
+    fieldsets = (
+        ('Página', {'fields': ('titulo', 'link')}),
+        ('Imagens por tema', {
+            'fields': ('imagem', 'imagem_escura'),
+            'description': 'O portal troca o logo automaticamente conforme o tema escolhido pelo visitante.',
+        }),
+    )
+
+    @admin.display(boolean=True, description='Imagem escura cadastrada')
+    def tem_imagem_escura(self, obj):
+        return bool(obj.imagem_escura)
     
 
 

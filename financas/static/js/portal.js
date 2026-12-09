@@ -42,6 +42,15 @@
 
   const formButtons = [...document.querySelectorAll('[data-form-toggle]')];
   formButtons.forEach(button => {
+    button.addEventListener('keydown', event => {
+      const index = formButtons.indexOf(button);
+      let target;
+      if (event.key === 'ArrowDown') target = (index + 1) % formButtons.length;
+      if (event.key === 'ArrowUp') target = (index - 1 + formButtons.length) % formButtons.length;
+      if (event.key === 'Home') target = 0;
+      if (event.key === 'End') target = formButtons.length - 1;
+      if (target !== undefined) { event.preventDefault(); formButtons[target].focus(); }
+    });
     button.addEventListener('click', () => {
       const open = button.getAttribute('aria-expanded') !== 'true';
       formButtons.forEach(other => {
@@ -61,12 +70,15 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let index = 0;
     let interval;
-    let paused = reducedMotion.matches;
+    const motionIsReduced = () => reducedMotion.matches || document.documentElement.dataset.reducedMotion === 'true';
+    let paused = motionIsReduced();
+    let motionPaused = motionIsReduced();
     const show = next => {
       index = (next + slides.length) % slides.length;
       track.style.transform = `translateX(-${index * 100}%)`;
       slides.forEach((slide, number) => {
         slide.setAttribute('aria-hidden', String(number !== index));
+        slide.inert = number !== index;
         slide.tabIndex = number === index ? 0 : -1;
         dots.children[number]?.setAttribute('aria-current', String(number === index));
       });
@@ -74,7 +86,7 @@
     const stop = () => window.clearInterval(interval);
     const start = () => {
       stop();
-      if (!paused && slides.length > 1 && !document.hidden && !carousel.matches(':hover') && !carousel.contains(document.activeElement)) interval = window.setInterval(() => show(index + 1), 5000);
+      if (!paused && !motionIsReduced() && slides.length > 1 && !document.hidden && !carousel.matches(':hover') && !carousel.contains(document.activeElement)) interval = window.setInterval(() => show(index + 1), 5000);
     };
     const updatePause = () => {
       pause.setAttribute('aria-pressed', String(paused));
@@ -90,7 +102,10 @@
     });
     carousel.querySelector('[data-carousel-next]').addEventListener('click', () => { show(index + 1); start(); });
     carousel.querySelector('[data-carousel-prev]').addEventListener('click', () => { show(index - 1); start(); });
-    pause.addEventListener('click', () => { paused = !paused; updatePause(); start(); });
+    pause.addEventListener('click', () => {
+      if (motionIsReduced()) return;
+      paused = !paused; updatePause(); start();
+    });
     carousel.addEventListener('mouseenter', stop);
     carousel.addEventListener('mouseleave', start);
     carousel.addEventListener('focusin', stop);
@@ -103,12 +118,21 @@
         if (slides.includes(event.target)) slides[index].focus();
       }
     });
-    reducedMotion.addEventListener('change', event => { if (event.matches) { paused = true; updatePause(); stop(); } });
+    const updateMotion = () => {
+      const reduce = motionIsReduced();
+      if (reduce) { paused = true; motionPaused = true; }
+      else if (motionPaused) { paused = false; motionPaused = false; }
+      pause.disabled = reduce;
+      updatePause();
+      if (reduce) pause.setAttribute('aria-label', 'Movimento reduzido: destaques automáticos pausados');
+      start();
+    };
+    document.addEventListener('portal:preferenceschange', updateMotion);
+    reducedMotion.addEventListener('change', updateMotion);
     document.addEventListener('visibilitychange', start);
     if (slides.length === 1) { carousel.querySelector('.carousel-controls').hidden = true; dots.hidden = true; }
     show(0);
-    updatePause();
-    start();
+    updateMotion();
   }
 
   const agenda = document.getElementById('agenda');
@@ -142,8 +166,9 @@
       const active = day.dataset.date === date;
       day.classList.toggle('active', active);
       day.setAttribute('aria-pressed', String(active));
+      day.tabIndex = active ? 0 : -1;
     });
-    container.setAttribute('aria-busy', 'true');
+    container.closest('.agenda-info').setAttribute('aria-busy', 'true');
     title.textContent = dateLabel(date);
     count.hidden = true;
     container.textContent = 'Consultando a agenda…';
@@ -174,14 +199,14 @@
       if (error.name === 'AbortError') return;
       container.textContent = 'Não foi possível consultar a agenda. Selecione a data para tentar novamente.';
     } finally {
-      if (selected === date) container.removeAttribute('aria-busy');
+      if (selected === date) container.closest('.agenda-info').removeAttribute('aria-busy');
     }
   };
   grid.addEventListener('click', event => {
     const day = event.target.closest('[data-date]');
     if (day) loadAgenda(day.dataset.date);
   });
-  const loadMonth = async offset => {
+  const loadMonth = async (offset, focusDay = null) => {
     const target = new Date(year, month - 1 + offset, 1);
     previous.disabled = next.disabled = true;
     grid.setAttribute('aria-busy', 'true');
@@ -210,10 +235,17 @@
         button.classList.toggle('hoje', today);
         button.classList.toggle('active', selected === button.dataset.date);
         button.setAttribute('aria-pressed', String(selected === button.dataset.date));
+        button.tabIndex = -1;
         button.setAttribute('aria-label', `${day} de ${data.mes_nome} de ${year}${hasEvent ? ', com obrigação tributária' : ''}`);
         if (today) button.setAttribute('aria-current', 'date');
         grid.append(button);
       });
+      const days = [...grid.querySelectorAll('.dia')];
+      const dayToFocus = focusDay === null ? (days.find(day => day.dataset.date === selected) || days.find(day => day.classList.contains('hoje')) || days[0]) : days[Math.min(focusDay, days.length) - 1];
+      if (dayToFocus) {
+        dayToFocus.tabIndex = 0;
+        if (focusDay !== null) dayToFocus.focus();
+      }
     } catch {
       title.textContent = 'Não foi possível carregar o mês.';
       container.textContent = 'Use as setas do calendário para tentar novamente.';
@@ -224,5 +256,22 @@
   };
   previous.addEventListener('click', () => loadMonth(-1));
   next.addEventListener('click', () => loadMonth(1));
+  grid.addEventListener('keydown', event => {
+    const current = event.target.closest('.dia');
+    if (!current) return;
+    const days = [...grid.querySelectorAll('.dia')];
+    const index = days.indexOf(current);
+    const weekday = new Date(`${current.dataset.date}T12:00:00`).getDay();
+    const offsets = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -weekday, End: 6 - weekday };
+    if (event.key in offsets) {
+      event.preventDefault();
+      const target = days[Math.max(0, Math.min(days.length - 1, index + offsets[event.key]))];
+      days.forEach(day => { day.tabIndex = day === target ? 0 : -1; });
+      target.focus();
+    } else if (event.key === 'PageUp' || event.key === 'PageDown') {
+      event.preventDefault();
+      if (!previous.disabled) loadMonth(event.key === 'PageUp' ? -1 : 1, index + 1);
+    }
+  });
   loadAgenda(selected);
 })();

@@ -16,9 +16,12 @@
       <div class="noticia-corpo">{{ noticia.corpo_da_noticia|safe }}</div>
     </article>
     {% if noticia_anterior or proxima_noticia %}
-    <nav class="news-navigation" aria-label="Outras notícias">
-      {% if noticia_anterior %}<a class="news-prev" href="{% url 'financas:noticia_detalhe' noticia_anterior.slug %}" aria-label="Notícia anterior: {{ noticia_anterior.titulo }}"><span class="news-nav-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-left"></i></span><span class="news-nav-copy"><small>Notícia anterior</small><strong>{{ noticia_anterior.titulo }}</strong></span>{% if noticia_anterior.banner_pequeno %}<img src="{{ noticia_anterior.banner_pequeno.url }}" alt="" width="56" height="56" loading="lazy">{% endif %}</a>{% endif %}
-      {% if proxima_noticia %}<a class="news-next" href="{% url 'financas:noticia_detalhe' proxima_noticia.slug %}" aria-label="Próxima notícia: {{ proxima_noticia.titulo }}">{% if proxima_noticia.banner_pequeno %}<img src="{{ proxima_noticia.banner_pequeno.url }}" alt="" width="56" height="56" loading="lazy">{% endif %}<span class="news-nav-copy"><small>Próxima notícia</small><strong>{{ proxima_noticia.titulo }}</strong></span><span class="news-nav-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span></a>{% endif %}
+    <nav class="news-navigation{% if not noticia_anterior or not proxima_noticia %} news-navigation-single{% endif %}" aria-label="Navegar entre notícias">
+      <div class="news-navigation-heading"><h2>Continue lendo</h2><a class="news-all" href="{% url 'financas:noticias_lista' %}">Todas as notícias <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+      <div class="news-navigation-links">
+        {% if noticia_anterior %}{% include 'financas/includes/news_navigation_item.html' with item=noticia_anterior direction='prev' %}{% endif %}
+        {% if proxima_noticia %}{% include 'financas/includes/news_navigation_item.html' with item=proxima_noticia direction='next' %}{% endif %}
+      </div>
     </nav>{% endif %}
   </div>{% if noticias_relacionadas %}<aside class="article-related" aria-labelledby="related-news-title">
     <h2 id="related-news-title">Leia também</h2>

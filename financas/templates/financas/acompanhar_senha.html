@@ -7,6 +7,7 @@
   {% include 'navbar_noticias.html' with page_title='Acompanhar fila' %}
 <div class="queue-content">
   <span class="eyebrow">ATENDIMENTO PRESENCIAL</span><h1>Acompanhe sua fila</h1><p class="queue-intro">Sua posição no atendimento, direto no seu celular.</p>
+  <div id="queue-live-panel" aria-busy="false">
   {% if erro %}
     <div class="queue-error"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><p>{{ erro }}</p><a class="portal-button button-blue" href="{{ request.path }}">Tentar novamente <i class="fa-solid fa-rotate-right" aria-hidden="true"></i></a></div>
   {% elif dados %}
@@ -28,7 +29,9 @@
       <div class="live-badge">Atualização automática</div>
     </div>
   {% endif %}
+  </div>
+  {% if not erro %}<div class="queue-refresh" data-queue-refresh><p id="queue-update-status" role="status">Atualizações automáticas a cada 5 segundos.</p><button type="button" data-queue-pause aria-pressed="false">Pausar atualizações</button><span class="visually-hidden" id="queue-announcement" role="status" aria-live="polite" aria-atomic="true"></span></div>{% endif %}
 </div></div></section>
 {% endblock %}
-{% block site_footer %}<footer class="queue-footer"><p>Secretaria de Fazenda · Prefeitura de Nova Friburgo</p></footer>{% endblock %}
-{% block js %}{% if not erro %}<script>setTimeout(function() { location.reload(); }, 5000);</script>{% endif %}{% endblock %}
+{% block site_footer %}<footer class="queue-footer" id="rodape" tabindex="-1"><p>Secretaria de Fazenda · Prefeitura de Nova Friburgo</p><a href="{% url 'financas:acessibilidade' %}">Acessibilidade</a></footer>{% endblock %}
+{% block js %}{% load static %}{% if not erro %}<script src="{% static 'js/queue.js' %}?v=20261209-1" defer></script>{% endif %}{% endblock %}

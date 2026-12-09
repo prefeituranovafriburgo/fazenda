@@ -232,7 +232,15 @@ class NoticiasFazenda(models.Model):
 
 class PaginasRelacionadas(models.Model):
     titulo = models.CharField(max_length=100, help_text="Aparece ao passar o mouse")
-    imagem = models.ImageField(upload_to='paginasrelacionadas/')
+    imagem = models.ImageField(
+        'Imagem para o modo claro', upload_to='paginasrelacionadas/',
+        help_text='Logo exibido no modo claro. Prefira PNG com fundo transparente.',
+    )
+    imagem_escura = models.ImageField(
+        'Imagem para o modo escuro', upload_to='paginasrelacionadas/escuro/',
+        blank=True, null=True,
+        help_text='Opcional. Use uma versão com letras claras e fundo transparente. Se não enviar, a imagem do modo claro será usada nos dois temas.',
+    )
     link = models.URLField()
 
     def __str__(self):

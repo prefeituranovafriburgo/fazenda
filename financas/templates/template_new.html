@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{% block description %}Serviços, informações e orientação ao contribuinte. Portal da Secretaria Municipal de Fazenda de Nova Friburgo.{% endblock %}">
   <meta name="theme-color" content="#004c99">
+  <script src="{% static 'js/accessibility.js' %}?v=20261209-3"></script>
   <title>{% block title %}Fazenda · Prefeitura de Nova Friburgo{% endblock %}</title>
   <link rel="icon" href="{% static 'favicon.ico' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=Manrope:wght@400;500;600;700;750;800&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="{% static 'css/portal.css' %}?v=20261208-12">
+  <link rel="stylesheet" href="{% static 'css/portal.css' %}?v=20261209-3">
+  <link rel="stylesheet" href="{% static 'css/accessibility.css' %}?v=20261209-7">
   {% block css %}{% endblock %}
   {% block analytics %}
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6PFZS9T0XW"></script>
@@ -24,15 +26,17 @@
     gtag('config', 'G-6PFZS9T0XW');
   </script>
   {% endblock %}
-  <script src="{% static 'js/portal.js' %}?v=20261208-4" defer></script>
+  <script src="{% static 'js/portal.js' %}?v=20261209-1" defer></script>
 </head>
 <body class="{% block body_class %}{% endblock %}">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <a class="skip-link" href="#portal-navigation">Ir para o menu</a>
+  <a class="skip-link" href="#rodape">Ir para o rodapé</a>
   {% if portal_demo %}<div class="demo-notice">PRÉVIA LOCAL <span>Referência do portal atual · conteúdo local para avaliação</span></div>{% endif %}
   <div class="government-bar">
     <div class="container government-bar-inner">
       <a href="https://www.novafriburgo.rj.gov.br/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-landmark" aria-hidden="true"></i> Prefeitura de Nova Friburgo</a>
-      <div class="government-links">{% if site_config.telefone %}<span><i class="fa-solid fa-phone" aria-hidden="true"></i> {{ site_config.telefone }}</span>{% endif %}<a href="https://www.instagram.com/sefaz.nf/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Secretaria de Fazenda"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>@sefaz.nf</span></a></div>
+      <div class="government-tools"><div class="government-links">{% if site_config.telefone %}<span><i class="fa-solid fa-phone" aria-hidden="true"></i> {{ site_config.telefone }}</span>{% endif %}<a href="https://www.instagram.com/sefaz.nf/" target="_blank" rel="noopener noreferrer" aria-label="Instagram da Secretaria de Fazenda"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>@sefaz.nf</span></a></div><div class="accessibility-tools"><button type="button" class="theme-toggle js-only" data-theme-cycle aria-label="Tema automático. Alterar tema"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true" data-theme-icon></i><span data-theme-label>Automático</span></button><a class="accessibility-trigger" href="{% url 'financas:acessibilidade' %}" data-a11y-open aria-haspopup="dialog" aria-controls="accessibility-panel"><i class="fa-solid fa-universal-access" aria-hidden="true"></i> Acessibilidade</a></div></div>
     </div>
   </div>
   <header class="portal-header">
@@ -43,7 +47,7 @@
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="portal-navigation" aria-label="Abrir menu de navegação" data-menu-toggle><i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span></button>
       </div>
     </div>
-    <nav class="portal-navigation" id="portal-navigation" aria-label="Navegação principal">
+    <nav class="portal-navigation" id="portal-navigation" aria-label="Navegação principal" tabindex="-1">
       <div class="container navigation-inner">
         <a href="{% url 'financas:home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}><i class="fa-solid fa-house" aria-hidden="true"></i><span>Início</span></a>
         <a href="{% url 'financas:servicos_lista' %}" {% if request.resolver_match.url_name == 'servicos_lista' %}aria-current="page"{% endif %}><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Serviços ao cidadão</a>
@@ -65,7 +69,7 @@
     <div class="container contact-band-inner"><div class="contact-band-copy"><span class="contact-band-icon"><i class="fa-regular fa-comment-dots" aria-hidden="true"></i></span><div><h2>Precisa de uma orientação?</h2><p>A Secretaria de Fazenda está aqui para ajudar você.</p></div></div><a class="portal-button button-blue" href="https://wa.me/{{ site_config.whatsapp|default:'552225259100' }}" target="_blank" rel="noopener noreferrer">Fale com a gente <i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></div>
   </section>
   {% endblock %}
-  <footer class="portal-footer">
+  <footer class="portal-footer" id="rodape" tabindex="-1">
     <div class="container">
       <div class="footer-top">
           <a class="footer-brand" href="{% url 'financas:home' %}" aria-label="Fazenda de Nova Friburgo — início"><img src="{% static 'images/brasao-nf.png' %}" alt="" width="52" height="67"><span><small>PREFEITURA DE NOVA FRIBURGO</small><strong>Secretaria de Fazenda</strong></span></a>
@@ -85,12 +89,13 @@
           <a class="footer-directions" href="{{ footer_directions_url }}" target="_blank" rel="noopener noreferrer"><span><i class="fa-solid fa-route" aria-hidden="true"></i> Como chegar</span><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
         </section>
       </div>
-      <div class="footer-bottom"><p>© {% now 'Y' %} Prefeitura Municipal de Nova Friburgo.</p><p>Subsecretaria de Tecnologia da Informação e Comunicação</p></div>
+      <div class="footer-bottom"><p>© {% now 'Y' %} Prefeitura Municipal de Nova Friburgo.</p><a href="{% url 'financas:acessibilidade' %}">Acessibilidade</a><p>Subsecretaria de Tecnologia da Informação e Comunicação</p></div>
     </div>
   </footer>
   {% endblock %}
   {% if messages %}<div class="portal-messages" aria-live="polite">{% for message in messages %}<div class="alert alert-{{ message.tags }}" role="status">{{ message }}<button type="button" class="message-close" aria-label="Fechar mensagem" data-dismiss-message>×</button></div>{% endfor %}</div>{% endif %}
   {% block js %}{% endblock %}
+  {% include 'financas/includes/accessibility_panel.html' %}
   {% include 'financas/includes/_vlibras.html' %}
 </body>
 </html>

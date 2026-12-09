@@ -50,7 +50,7 @@
   </div>
 </section>
 {% if paginas_relacionadas %}
-<section class="portal-section related-section" aria-labelledby="related-title"><div class="container"><div class="section-heading"><div><span class="eyebrow">CONECTE-SE AOS SERVIÇOS PÚBLICOS</span><h2 id="related-title">Páginas relacionadas</h2></div></div><div class="related-grid">{% for item in paginas_relacionadas %}<a class="related-link" href="{{ item.link }}" target="_blank" rel="noopener noreferrer" title="{{ item.titulo }}"><img src="{{ item.imagem.url }}" alt="{{ item.titulo }}" loading="lazy"></a>{% endfor %}</div></div></section>
+<section class="portal-section related-section" aria-labelledby="related-title"><div class="container"><div class="section-heading"><div><span class="eyebrow">CONECTE-SE AOS SERVIÇOS PÚBLICOS</span><h2 id="related-title">Páginas relacionadas</h2></div></div><div class="related-grid">{% for item in paginas_relacionadas %}<a class="related-link" href="{{ item.link }}" target="_blank" rel="noopener noreferrer" title="{{ item.titulo }}"><img class="related-theme-light{% if item.imagem_escura %} has-dark-image{% endif %}" src="{{ item.imagem.url }}" alt="{{ item.titulo }}" loading="lazy">{% if item.imagem_escura %}<img class="related-theme-dark" src="{{ item.imagem_escura.url }}" alt="{{ item.titulo }}" loading="lazy">{% endif %}</a>{% endfor %}</div></div></section>
 {% endif %}
 {% if acessos_rapidos %}
 <section class="quick-access" aria-labelledby="quick-title">
